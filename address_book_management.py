@@ -20,7 +20,7 @@ class Person:
         self.email = email
 
     def get_full_name(self) -> str:
-        return f"{self.first_name.lower()} {self.last_name.lower()}"
+        return f"{self.first_name} {self.last_name}"
 
     def display(self) -> str:
         return (
@@ -37,32 +37,27 @@ class AddressBook:
     def add_person(self, person: Person) -> None:
         self.persons.append(person)
 
-    def search_by_name(self, name: str) -> None:
-        results = [
-            p for p in self.persons
-            if name.lower() in p.get_full_name()
-        ]
-        self._display_results(results)
+    def sort_by_name(self) -> None:
+        sorted_list = sorted(self.persons, key=lambda p: p.get_full_name().lower())
+        self._display(sorted_list)
 
-    def search_by_city(self, city: str) -> None:
-        results = [
-            p for p in self.persons
-            if p.city.lower() == city.lower()
-        ]
-        self._display_results(results)
+    def sort_by_city(self) -> None:
+        sorted_list = sorted(self.persons, key=lambda p: p.city.lower())
+        self._display(sorted_list)
 
-    def search_by_state(self, state: str) -> None:
-        results = [
-            p for p in self.persons
-            if p.state.lower() == state.lower()
-        ]
-        self._display_results(results)
+    def sort_by_state(self) -> None:
+        sorted_list = sorted(self.persons, key=lambda p: p.state.lower())
+        self._display(sorted_list)
 
-    def _display_results(self, results) -> None:
-        if not results:
-            print("No matching records found.")
+    def sort_by_zip(self) -> None:
+        sorted_list = sorted(self.persons, key=lambda p: p.zip_code)
+        self._display(sorted_list)
+
+    def _display(self, persons) -> None:
+        if not persons:
+            print("No records found.")
             return
-        for person in results:
+        for person in persons:
             print(person.display())
 
 
@@ -74,14 +69,17 @@ def main() -> None:
     address_book.add_person(Person("Jane", "Smith", "456 Park", "Mumbai", "MH", "400001", "9123456780", "jane@mail.com"))
     address_book.add_person(Person("Amit", "Sharma", "789 Lane", "Pune", "MH", "411002", "9988776655", "amit@mail.com"))
 
-    print("Search by name (John):")
-    address_book.search_by_name("John")
+    print("Sort by Name:")
+    address_book.sort_by_name()
 
-    print("\nSearch by city (Pune):")
-    address_book.search_by_city("Pune")
+    print("\nSort by City:")
+    address_book.sort_by_city()
 
-    print("\nSearch by state (MH):")
-    address_book.search_by_state("MH")
+    print("\nSort by State:")
+    address_book.sort_by_state()
+
+    print("\nSort by Zip Code:")
+    address_book.sort_by_zip()
 
 
 if __name__ == "__main__":
