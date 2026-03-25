@@ -19,14 +19,6 @@ class Person:
         self.phone_number = phone_number
         self.email = email
 
-    def update(self, address, city, state, zip_code, phone_number, email) -> None:
-        self.address = address
-        self.city = city
-        self.state = state
-        self.zip_code = zip_code
-        self.phone_number = phone_number
-        self.email = email
-
     def display(self) -> str:
         return (
             f"{self.first_name} {self.last_name}, "
@@ -48,9 +40,9 @@ class AddressBook:
                 return person
         return None
 
-    def edit_person(self) -> None:
-        first_name = input("Enter First Name to Edit: ")
-        last_name = input("Enter Last Name to Edit: ")
+    def delete_person(self) -> None:
+        first_name = input("Enter First Name to Delete: ")
+        last_name = input("Enter Last Name to Delete: ")
 
         person = self.find_person(first_name, last_name)
 
@@ -58,17 +50,8 @@ class AddressBook:
             print("Person not found.")
             return
 
-        print("Enter new details:")
-
-        address = input("Enter Address: ")
-        city = input("Enter City: ")
-        state = input("Enter State: ")
-        zip_code = input("Enter Zip Code: ")
-        phone_number = input("Enter Phone Number: ")
-        email = input("Enter Email: ")
-
-        person.update(address, city, state, zip_code, phone_number, email)
-        print("Person details updated successfully.")
+        self.persons.remove(person)
+        print("Person deleted successfully.")
 
     def display_all(self) -> None:
         if not self.persons:
@@ -83,9 +66,10 @@ def main() -> None:
 
     # Sample data
     address_book.add_person(Person("John", "Doe", "123 Main", "Pune", "MH", "411001", "9876543210", "john@mail.com"))
+    address_book.add_person(Person("Jane", "Smith", "456 Park", "Mumbai", "MH", "400001", "9123456780", "jane@mail.com"))
 
     address_book.display_all()
-    address_book.edit_person()
+    address_book.delete_person()
     address_book.display_all()
 
 
