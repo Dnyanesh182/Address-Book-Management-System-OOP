@@ -20,7 +20,7 @@ class Person:
         self.email = email
 
     def get_full_name(self) -> str:
-        return f"{self.first_name.lower()}_{self.last_name.lower()}"
+        return f"{self.first_name.lower()} {self.last_name.lower()}"
 
     def display(self) -> str:
         return (
@@ -34,53 +34,54 @@ class AddressBook:
     def __init__(self) -> None:
         self.persons = []
 
-    def is_duplicate(self, person: Person) -> bool:
-        for existing in self.persons:
-            if existing.get_full_name() == person.get_full_name():
-                return True
-        return False
-
     def add_person(self, person: Person) -> None:
-        if self.is_duplicate(person):
-            print("Duplicate entry found. Person not added.")
-            return
         self.persons.append(person)
-        print("Person added successfully.")
 
-    def create_person(self) -> Person:
-        return Person(
-            input("First Name: "),
-            input("Last Name: "),
-            input("Address: "),
-            input("City: "),
-            input("State: "),
-            input("Zip Code: "),
-            input("Phone Number: "),
-            input("Email: "),
-        )
+    def search_by_name(self, name: str) -> None:
+        results = [
+            p for p in self.persons
+            if name.lower() in p.get_full_name()
+        ]
+        self._display_results(results)
 
-    def add_multiple_persons(self) -> None:
-        while True:
-            person = self.create_person()
-            self.add_person(person)
+    def search_by_city(self, city: str) -> None:
+        results = [
+            p for p in self.persons
+            if p.city.lower() == city.lower()
+        ]
+        self._display_results(results)
 
-            choice = input("Add another person? (y/n): ").lower()
-            if choice != "y":
-                break
+    def search_by_state(self, state: str) -> None:
+        results = [
+            p for p in self.persons
+            if p.state.lower() == state.lower()
+        ]
+        self._display_results(results)
 
-    def display_all(self) -> None:
-        if not self.persons:
-            print("Address book is empty.")
+    def _display_results(self, results) -> None:
+        if not results:
+            print("No matching records found.")
             return
-        for person in self.persons:
+        for person in results:
             print(person.display())
 
 
 def main() -> None:
     address_book = AddressBook()
 
-    address_book.add_multiple_persons()
-    address_book.display_all()
+    # Sample data
+    address_book.add_person(Person("John", "Doe", "123 Main", "Pune", "MH", "411001", "9876543210", "john@mail.com"))
+    address_book.add_person(Person("Jane", "Smith", "456 Park", "Mumbai", "MH", "400001", "9123456780", "jane@mail.com"))
+    address_book.add_person(Person("Amit", "Sharma", "789 Lane", "Pune", "MH", "411002", "9988776655", "amit@mail.com"))
+
+    print("Search by name (John):")
+    address_book.search_by_name("John")
+
+    print("\nSearch by city (Pune):")
+    address_book.search_by_city("Pune")
+
+    print("\nSearch by state (MH):")
+    address_book.search_by_state("MH")
 
 
 if __name__ == "__main__":
