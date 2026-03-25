@@ -34,6 +34,22 @@ class AddressBook:
     def add_person(self, person: Person) -> None:
         self.persons.append(person)
 
+    def create_and_add_person(self) -> None:
+        first_name = input("Enter First Name: ")
+        last_name = input("Enter Last Name: ")
+        address = input("Enter Address: ")
+        city = input("Enter City: ")
+        state = input("Enter State: ")
+        zip_code = input("Enter Zip Code: ")
+        phone_number = input("Enter Phone Number: ")
+        email = input("Enter Email: ")
+
+        person = Person(
+            first_name, last_name, address, city,
+            state, zip_code, phone_number, email
+        )
+        self.add_person(person)
+
     def display_all(self) -> None:
         if not self.persons:
             print("Address book is empty.")
@@ -45,18 +61,8 @@ class AddressBook:
 def main() -> None:
     address_book = AddressBook()
 
-    person1 = Person(
-        "John", "Doe", "123 Main Street", "Pune", "Maharashtra",
-        "411001", "9876543210", "john.doe@example.com"
-    )
-
-    person2 = Person(
-        "Jane", "Smith", "456 Park Street", "Mumbai", "Maharashtra",
-        "400001", "9123456780", "jane.smith@example.com"
-    )
-
-    address_book.add_person(person1)
-    address_book.add_person(person2)
+    address_book.create_and_add_person()
+    address_book.create_and_add_person()
 
     address_book.display_all()
 
