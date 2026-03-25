@@ -34,24 +34,26 @@ class AddressBook:
     def add_person(self, person: Person) -> None:
         self.persons.append(person)
 
-    def find_person(self, first_name: str, last_name: str):
-        for person in self.persons:
-            if person.first_name == first_name and person.last_name == last_name:
-                return person
-        return None
+    def create_person(self) -> Person:
+        return Person(
+            input("First Name: "),
+            input("Last Name: "),
+            input("Address: "),
+            input("City: "),
+            input("State: "),
+            input("Zip Code: "),
+            input("Phone Number: "),
+            input("Email: "),
+        )
 
-    def delete_person(self) -> None:
-        first_name = input("Enter First Name to Delete: ")
-        last_name = input("Enter Last Name to Delete: ")
+    def add_multiple_persons(self) -> None:
+        while True:
+            person = self.create_person()
+            self.add_person(person)
 
-        person = self.find_person(first_name, last_name)
-
-        if not person:
-            print("Person not found.")
-            return
-
-        self.persons.remove(person)
-        print("Person deleted successfully.")
+            choice = input("Add another person? (y/n): ").lower()
+            if choice != "y":
+                break
 
     def display_all(self) -> None:
         if not self.persons:
@@ -64,12 +66,7 @@ class AddressBook:
 def main() -> None:
     address_book = AddressBook()
 
-    # Sample data
-    address_book.add_person(Person("John", "Doe", "123 Main", "Pune", "MH", "411001", "9876543210", "john@mail.com"))
-    address_book.add_person(Person("Jane", "Smith", "456 Park", "Mumbai", "MH", "400001", "9123456780", "jane@mail.com"))
-
-    address_book.display_all()
-    address_book.delete_person()
+    address_book.add_multiple_persons()
     address_book.display_all()
 
 
