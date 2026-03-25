@@ -27,18 +27,38 @@ class Person:
         )
 
 
+class AddressBook:
+    def __init__(self) -> None:
+        self.persons = []
+
+    def add_person(self, person: Person) -> None:
+        self.persons.append(person)
+
+    def display_all(self) -> None:
+        if not self.persons:
+            print("Address book is empty.")
+            return
+        for person in self.persons:
+            print(person.display())
+
+
 def main() -> None:
-    person = Person(
-        "John",
-        "Doe",
-        "123 Main Street",
-        "Pune",
-        "Maharashtra",
-        "411001",
-        "9876543210",
-        "john.doe@example.com",
+    address_book = AddressBook()
+
+    person1 = Person(
+        "John", "Doe", "123 Main Street", "Pune", "Maharashtra",
+        "411001", "9876543210", "john.doe@example.com"
     )
-    print(person.display())
+
+    person2 = Person(
+        "Jane", "Smith", "456 Park Street", "Mumbai", "Maharashtra",
+        "400001", "9123456780", "jane.smith@example.com"
+    )
+
+    address_book.add_person(person1)
+    address_book.add_person(person2)
+
+    address_book.display_all()
 
 
 if __name__ == "__main__":
