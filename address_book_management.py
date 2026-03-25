@@ -19,6 +19,9 @@ class Person:
         self.phone_number = phone_number
         self.email = email
 
+    def get_full_name(self) -> str:
+        return f"{self.first_name.lower()}_{self.last_name.lower()}"
+
     def display(self) -> str:
         return (
             f"{self.first_name} {self.last_name}, "
@@ -31,8 +34,18 @@ class AddressBook:
     def __init__(self) -> None:
         self.persons = []
 
+    def is_duplicate(self, person: Person) -> bool:
+        for existing in self.persons:
+            if existing.get_full_name() == person.get_full_name():
+                return True
+        return False
+
     def add_person(self, person: Person) -> None:
+        if self.is_duplicate(person):
+            print("Duplicate entry found. Person not added.")
+            return
         self.persons.append(person)
+        print("Person added successfully.")
 
     def create_person(self) -> Person:
         return Person(
